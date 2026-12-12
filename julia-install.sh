@@ -20,7 +20,7 @@ error_handler () {
 #trap 'error_handler $? $LINENO "$BASH_COMMAND"' ERR
 
 pfx=julia
-ver=1.13.4
+ver=1.13.5
 sfx=linux-aarch64.tar.gz
 pkg="$pfx-$ver-$sfx"
 tdir=/data/data/com.termux/files
@@ -49,13 +49,13 @@ else
   exit
 fi
 
-if [ ! -d "${julia_dir}" -o .$opt = .i ]; then
-  [ -d "${julia_dir}" ] \
-    && rm -rf "${julia_dir}" \
-    && mkdir -p "${julia_dir}"
-  [ $? != 0 ] \
-    && echo "Could not create temporary dir: '${julia_dir}'" \
-    && exit
+[ -d "${julia_dir}" ] \
+  && rm -rf "${julia_dir}"
+
+mkdir -p "${julia_dir}"
+[ $? != 0 ] \
+  && echo "Could not create temporary dir: '${julia_dir}'" \
+  && exit
 
   tar --checkpoint=.1000 --strip-components=1 -C "${julia_dir}" -xf "${julia_files}/$pkg"
   [ $? != 0 ] \
