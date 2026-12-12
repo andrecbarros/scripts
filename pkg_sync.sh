@@ -29,10 +29,10 @@ pkg_version () {
     if [[ -z "$ds_tag" ]]; then
         for mode in tags always; do
             ds_tag=$( git describe --$mode | \
-                    sed -En ' s;^v?([0-9][[:alnum:].]*)$;\1;i; t1;
-                              s;^v?([0-9][[:alnum:].]*)-([0-9]+)-(g[[:xdigit:]]+)$;\1+\2-\3;i; t1;
-                              s;^g?[[:xdigit:]]+$;;i;
-                             :1; p' )
+                      sed -En ' s;^v?([0-9][[:alnum:].]*)-([0-9]+)-(g[[:xdigit:]]+)$;\1+\2-\3;i; t1;
+                                s;^v?([0-9]+[^[:alnum:]].*)$;\1;i; t1;
+                                s;^g?[[:xdigit:]]+$;;i;
+                               :1; p' )
             [[ -n "$ds_tag" ]] \
                 && break
         done
@@ -43,16 +43,16 @@ pkg_version () {
         fi
     else
         ds_tag=$( echo "$ds_tag" | \
-                sed -En ' s;^v?([0-9][[:alnum:].]*)$;\1;i; t1;
-                          s;^v?([0-9][[:alnum:].]*)-([0-9]+)-(g[[:xdigit:]]+)$;\1+\2-\3;i;
-                         :1; p' )
+                  sed -En ' s;^v?([0-9][[:alnum:].]*)-([0-9]+)-(g[[:xdigit:]]+)$;\1+\2-\3;i;
+                            s;^v?([0-9]+[^[:alnum:]].*)$;\1;i;
+                           :1; p' )
     fi
     set -e
 }
 
 # .MAIN. ..........................................
 #
-. "$( dirname $0 )"/pkg_data.sh
+[[ -x "./pkg_data.sh" ]] && . ./pkg_data.sh || . "$( dirname $0 )"/pkg_data.sh
 
 [[ $( type -t f_pkg_data_struct_init ) == function ]] \
     || ( echo -e "Package data structure init function not found." ;
@@ -77,7 +77,7 @@ for (( idx=0 ; idx < ${#pkgs[@]} ; idx+=ds_sizeof )); do
 
     pushd $pdir # pdir
 
-    ptar=$pkg-git.tar.lz4
+    ptar=$pkg-git.tar.xz
     psig=$pkg-git.commit
 
     # before procede to real expansion and download
@@ -100,7 +100,7 @@ for (( idx=0 ; idx < ${#pkgs[@]} ; idx+=ds_sizeof )); do
             && popd \
             && continue
 
-        tar -I lz4 -xf $ptar
+        tar -xf $ptar
 
         # sync, parse and save the commit of local
         # repository copy
@@ -151,10 +151,10 @@ for (( idx=0 ; idx < ${#pkgs[@]} ; idx+=ds_sizeof )); do
         popd # pkg-git
 
         # generate a tar package with tag/release information
-        [[ ! -e "$pkg-$ds_tag.tar.lz4" ]] \
-            && tar -I lz4 -cf $pkg-$ds_tag.tar.lz4 $pkg-git --transform "s/^$pkg-git/$pkg-$ds_tag/"
+        [[ ! -e "$pkg-$ds_tag.tar.xz" ]] \
+            && tar -Jcf $pkg-$ds_tag.tar.xz $pkg-git --transform "s/^$pkg-git/$pkg-$ds_tag/"
 
-        tar --remove-files -I lz4 -cf $ptar $pkg-git
+        tar --remove-files -Jcf $ptar $pkg-git
     fi
 
     popd # pdir
