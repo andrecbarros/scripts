@@ -18,6 +18,11 @@ f_pkg_data_struct_init () {
             master
             "MPL-2.0"
             "Powerful and versatile CLI selection tool for interactive or scripting use."
+        smenu-wiki
+            https://github.com/p-gen/smenu.wiki.git
+            master
+            "MPL-2.0"
+            "Powerful and versatile CLI selection tool for interactive or scripting use."
         gum
             https://github.com/charmbracelet/gum.git
             main
@@ -40,9 +45,21 @@ f_pkg_data_struct_init () {
              * Handy,
              using the same window layout throughout."
 
+        globalqss
+            https://github.com/luigifab/globalqss.git
+            master
+            "GPL-2.0"
+            "Style engine for Qt 5.10..5.15 & 6.x, allowing Qt programs to be themed like GTK programs."
+
         Xdialog
             https://github.com/wdlkmpx/Xdialog.git
             master
+            "GPL-2.0"
+            "simple gtk dialog app compatible with (ncurses) dialog."
+
+        xdialog
+            https://github.com/puppylinux-woof-CE/Xdialog.git
+            trunk
             "GPL-2.0"
             "simple gtk dialog app compatible with (ncurses) dialog."
 
@@ -75,5 +92,17 @@ f_pkg_data_struct_init () {
             master
             "GPL-3.0"
             "A lua script that builds root menus for several window managers"
+
+        -lxqt-themes-devuan
+            https://github.com/AzumaHazuki/lxqt-themes-devuan.git
+            main
+            "GPL-3.0"
+            "LXQt ports of Devuan Clearlooks-Phenix themes"
+
+        rich-rst
+            https://github.com/wasi-master/rich-rst.git
+            main
+            "MIT"
+            "A reStructuredText renderer for rich"
     )
 }
